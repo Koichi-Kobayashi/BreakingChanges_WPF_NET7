@@ -1,4 +1,6 @@
 using System;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -20,6 +22,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+        LogFrameworkInfo();
 
         for (int i = 1; i <= 80; i++)
         {
@@ -434,5 +438,22 @@ public partial class MainWindow : Window
         public string Name { get; set; } = "";
         public string Type { get; set; } = "";
         public string Size { get; set; } = "";
+    }
+
+    private void LogFrameworkInfo()
+    {
+        try
+        {
+            var tfa = Assembly.GetExecutingAssembly()
+                .GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>();
+
+            var tfm = tfa?.FrameworkName ?? "(unknown)";
+
+            Append($"[Framework] TFM={tfm}  Runtime={RuntimeInformation.FrameworkDescription}  OS={RuntimeInformation.OSDescription}");
+        }
+        catch
+        {
+            // ignore
+        }
     }
 }

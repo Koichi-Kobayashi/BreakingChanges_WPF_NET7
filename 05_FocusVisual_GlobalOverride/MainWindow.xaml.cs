@@ -1,4 +1,6 @@
 using System;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -9,6 +11,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        LogFrameworkInfo();
+
         ApplyMode();
         Append("Ready. Press Tab to move focus; watch focus visuals.");
     }
@@ -79,5 +83,22 @@ public partial class MainWindow : Window
     {
         Log.AppendText(s + Environment.NewLine);
         Log.ScrollToEnd();
+    }
+
+    private void LogFrameworkInfo()
+    {
+        try
+        {
+            var tfa = Assembly.GetExecutingAssembly()
+                .GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>();
+
+            var tfm = tfa?.FrameworkName ?? "(unknown)";
+
+            Append($"[Framework] TFM={tfm}  Runtime={RuntimeInformation.FrameworkDescription}  OS={RuntimeInformation.OSDescription}");
+        }
+        catch
+        {
+            // ignore
+        }
     }
 }
