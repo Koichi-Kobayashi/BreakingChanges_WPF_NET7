@@ -13,6 +13,17 @@ public partial class MainWindow : Window
         InitializeComponent();
         LogFrameworkInfo();
 
+        try
+        {
+            var tfa = Assembly.GetExecutingAssembly().GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>();
+            var tfm = tfa?.FrameworkName ?? "(unknown)";
+            this.Title = $"{this.Title} [{tfm}]";
+        }
+        catch
+        {
+            // ignore
+        }
+
         ApplyMode();
         Append("Ready. Press Tab to move focus; watch focus visuals.");
     }

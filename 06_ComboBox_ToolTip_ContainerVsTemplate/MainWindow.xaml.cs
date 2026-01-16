@@ -16,6 +16,17 @@ public partial class MainWindow : Window
 
         LogFrameworkInfo();
 
+        try
+        {
+            var tfa = Assembly.GetExecutingAssembly().GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>();
+            var tfm = tfa?.FrameworkName ?? "(unknown)";
+            this.Title = $"{this.Title} [{tfm}]";
+        }
+        catch
+        {
+            // ignore
+        }
+
         Items.Add(new Item("Home", "This is a tooltip for Home"));
         Items.Add(new Item("Work", "This is a tooltip for Work"));
         Items.Add(new Item("Hobby", "This is a tooltip for Hobby"));

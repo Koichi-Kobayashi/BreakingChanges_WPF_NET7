@@ -19,6 +19,17 @@ public partial class MainWindow : Window
         InitializeComponent();
         LogFrameworkInfo();
 
+        try
+        {
+            var tfa = Assembly.GetExecutingAssembly().GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>();
+            var tfm = tfa?.FrameworkName ?? "(unknown)";
+            this.Title = $"{this.Title} [{tfm}]";
+        }
+        catch
+        {
+            // ignore
+        }
+
         List.ItemsSource = Enumerable.Range(1, 500).Select(i => $"Item {i}").ToArray();
         Append("Ready.");
     }

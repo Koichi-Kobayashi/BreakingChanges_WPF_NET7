@@ -23,6 +23,17 @@ public partial class MainWindow : Window
 
         LogFrameworkInfo();
 
+        try
+        {
+            var tfa = Assembly.GetExecutingAssembly().GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>();
+            var tfm = tfa?.FrameworkName ?? "(unknown)";
+            this.Title = $"{this.Title} [{tfm}]";
+        }
+        catch
+        {
+            // ignore
+        }
+
         for (int i = 1; i <= 200; i++)
             _items.Add(new Row { Name = $"Item {i}", Group = (i % 5).ToString(), Value = i * 10 });
 

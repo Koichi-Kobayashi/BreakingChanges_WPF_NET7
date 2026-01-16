@@ -14,6 +14,17 @@ public partial class MainWindow : Window
         InitializeComponent();
         LogFrameworkInfo();
 
+        try
+        {
+            var tfa = Assembly.GetExecutingAssembly().GetCustomAttribute<System.Runtime.Versioning.TargetFrameworkAttribute>();
+            var tfm = tfa?.FrameworkName ?? "(unknown)";
+            this.Title = $"{this.Title} [{tfm}]";
+        }
+        catch
+        {
+            // ignore
+        }
+
         Append("Ready. Select text in left TextBox and drag to Drop Area.");
     }
 
