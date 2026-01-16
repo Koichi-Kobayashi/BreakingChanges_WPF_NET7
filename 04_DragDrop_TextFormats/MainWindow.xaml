@@ -1,0 +1,82 @@
+<Window
+    x:Class="DragDropTextFormats.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="04 Drag＆Drop: Text formats (StringFormat vs UnicodeText)"
+    Width="980"
+    Height="560">
+    <DockPanel>
+        <StackPanel Margin="10" DockPanel.Dock="Top">
+            <TextBlock FontSize="14" FontWeight="Bold">TextBox 由来の DragDrop で DataObject 形式が変わる/想定と違う場合のデモ</TextBlock>
+            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                手順:<LineBreak />
+                1) 左の TextBox でテキストを選択してドラッグ<LineBreak />
+                2) 右の Drop Area にドロップ<LineBreak />
+                BAD: DataFormats.StringFormat だけを見る（取れない/空のことがある）<LineBreak />
+                FIX: UnicodeText/Text/StringFormat の順に拾う + GetFormats() をログ</TextBlock>
+            <CheckBox
+                x:Name="Fix"
+                Margin="0,8,0,0"
+                Content="FIX enabled (UnicodeText/Text preferred)"
+                IsChecked="True" />
+        </StackPanel>
+
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="200" />
+            </Grid.RowDefinitions>
+
+            <GroupBox
+                Grid.Row="0"
+                Grid.Column="0"
+                Margin="0,0,8,8"
+                Header="Drag Source (select and drag)">
+                <TextBox
+                    x:Name="Source"
+                    AcceptsReturn="True"
+                    FontSize="14"
+                    Text="Drag this text. Try Japanese/emoji: こんにちは 😀  Line2: ABC abc 123"
+                    TextWrapping="Wrap"
+                    VerticalScrollBarVisibility="Auto" />
+            </GroupBox>
+
+            <GroupBox
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="8,0,0,8"
+                Header="Drop Target">
+                <Border
+                    x:Name="DropArea"
+                    Padding="12"
+                    AllowDrop="True"
+                    Background="#10CCCCCC"
+                    BorderBrush="Gray"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    DragOver="DropArea_DragOver"
+                    Drop="DropArea_Drop">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="22"
+                        Text="Drop here" />
+                </Border>
+            </GroupBox>
+
+            <TextBox
+                x:Name="Log"
+                Grid.Row="1"
+                Grid.ColumnSpan="2"
+                FontFamily="Consolas"
+                FontSize="12"
+                IsReadOnly="True"
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto" />
+        </Grid>
+    </DockPanel>
+</Window>

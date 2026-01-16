@@ -1,0 +1,77 @@
+<Window
+    x:Class="DataGridRenameEditKeys.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="03 DataGrid: F2/Delete/Arrow rename/edit conflict"
+    Width="1040"
+    Height="620">
+    <DockPanel>
+        <StackPanel Margin="10" DockPanel.Dock="Top">
+            <TextBlock FontSize="14" FontWeight="Bold">F2 / Delete / 矢印キー：リネーム編集・セル編集・ショートカット競合デモ (BAD/FIX 切替)</TextBlock>
+            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                手順:<LineBreak />
+                - 行を選択して F2: BAD=既定編集と競合しがち / FIX=必ず Name 列の編集開始<LineBreak />
+                - 編集中 Delete/Backspace/←→: BAD=親へ伝播して誤爆しやすい / FIX=TextBox で先回りし、自然動作を自前実装<LineBreak />
+                - PreparingCellForEdit で拡張子を除外してファイル名のみ選択 (FIX の一部)</TextBlock>
+            <WrapPanel Margin="0,8,0,0">
+                <Button
+                    Margin="14,0,8,0"
+                    Padding="10,4"
+                    Click="FocusGrid_Click"
+                    Content="Focus Grid" />
+                <CheckBox
+                    x:Name="Fix"
+                    VerticalAlignment="Center"
+                    Content="FIX enabled (guard + TextBox key impl + select without extension)"
+                    IsChecked="True" />
+            </WrapPanel>
+        </StackPanel>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="200" />
+            </Grid.RowDefinitions>
+
+            <DataGrid
+                x:Name="Grid"
+                Grid.Row="0"
+                AutoGenerateColumns="False"
+                BeginningEdit="Grid_BeginningEdit"
+                CanUserAddRows="False"
+                CellEditEnding="Grid_CellEditEnding"
+                HeadersVisibility="All"
+                IsReadOnly="False"
+                PreparingCellForEdit="Grid_PreparingCellForEdit"
+                PreviewKeyDown="Grid_PreviewKeyDown"
+                SelectionMode="Extended"
+                SelectionUnit="FullRow">
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="2*"
+                        Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                        Header="Name" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Type}"
+                        Header="Type"
+                        IsReadOnly="True" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Size}"
+                        Header="Size"
+                        IsReadOnly="True" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBox
+                x:Name="Log"
+                Grid.Row="1"
+                FontFamily="Consolas"
+                FontSize="12"
+                IsReadOnly="True"
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto" />
+        </Grid>
+    </DockPanel>
+</Window>

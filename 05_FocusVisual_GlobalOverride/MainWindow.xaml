@@ -1,0 +1,83 @@
+<Window
+    x:Class="FocusVisualGlobalOverride.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="05 FocusVisual: Global override vs explicit style"
+    Width="980"
+    Height="560">
+    <DockPanel>
+        <StackPanel Margin="10" DockPanel.Dock="Top">
+            <TextBlock FontSize="14" FontWeight="Bold">FocusVisualStyle “全体一括” のつもりが一部に効かない/残る、を再現しやすい構造デモ</TextBlock>
+            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                BAD: SystemParameters.FocusVisualStyleKey を上書きして “全部変わるはず” の前提<LineBreak />
+                しかし個別Style/ControlTemplate が FocusVisualStyle を明示していると、グローバル上書きが効かない（=残る）<LineBreak />
+                FIX: 暗黙Style (TargetType=Control) で FocusVisualStyle を握る + 個別Style を作る時も “同じ方針” を通す</TextBlock>
+            <WrapPanel Margin="0,8,0,0">
+                <CheckBox
+                    x:Name="Fix"
+                    VerticalAlignment="Center"
+                    Content="FIX enabled (implicit Control style enforces FocusVisualStyle)"
+                    IsChecked="True" />
+                <Button
+                    Margin="14,0,0,0"
+                    Padding="10,4"
+                    Click="ApplyMode_Click"
+                    Content="Apply Mode" />
+            </WrapPanel>
+        </StackPanel>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="200" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <GroupBox
+                    Grid.Column="0"
+                    Margin="0,0,8,0"
+                    Header="Control A (no explicit FocusVisualStyle)">
+                    <StackPanel Margin="10">
+                        <Button
+                            Margin="0,0,0,10"
+                            Padding="12,6"
+                            Content="Button A (Tab to focus)" />
+                        <TextBox Padding="10,6" Text="TextBox A (Tab to focus)" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox
+                    Grid.Column="1"
+                    Margin="8,0,0,0"
+                    Header="Control B (explicit style sets FocusVisualStyle)">
+                    <StackPanel Margin="10">
+                        <Button
+                            Margin="0,0,0,10"
+                            Padding="12,6"
+                            Content="Button B (explicit style)"
+                            Style="{DynamicResource ExplicitFocusStyle}" />
+                        <TextBox
+                            Padding="10,6"
+                            Style="{DynamicResource ExplicitFocusStyle}"
+                            Text="TextBox B (explicit style)" />
+                    </StackPanel>
+                </GroupBox>
+            </Grid>
+
+            <TextBox
+                x:Name="Log"
+                Grid.Row="1"
+                FontFamily="Consolas"
+                FontSize="12"
+                IsReadOnly="True"
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto" />
+
+        </Grid>
+    </DockPanel>
+</Window>

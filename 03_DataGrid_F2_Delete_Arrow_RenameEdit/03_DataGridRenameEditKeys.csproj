@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>DataGridRenameEditKeys</RootNamespace>
+    <AssemblyName>DataGridRenameEditKeys</AssemblyName>
+  </PropertyGroup>
+</Project>

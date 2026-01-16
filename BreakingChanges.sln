@@ -1,0 +1,51 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.2.11408.102 d18.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "01_ContextMenuDetachedOwner", "01_ContextMenu_DetachedOwner\01_ContextMenuDetachedOwner.csproj", "{62278ADF-91FB-446A-B54F-D48179A710BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "02_DataGridCtrlArrowHeaderConflict", "02_DataGrid_CtrlArrow_HeaderConflict\02_DataGridCtrlArrowHeaderConflict.csproj", "{53169EA0-EA51-4235-AF3E-706748B8BB08}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "03_DataGridRenameEditKeys", "03_DataGrid_F2_Delete_Arrow_RenameEdit\03_DataGridRenameEditKeys.csproj", "{5B2C70FB-2A4F-4921-A026-7F898DCFA5C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "04_DragDropTextFormats", "04_DragDrop_TextFormats\04_DragDropTextFormats.csproj", "{A2B4884D-0999-406D-9004-EE477552DD44}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "05_FocusVisualGlobalOverride", "05_FocusVisual_GlobalOverride\05_FocusVisualGlobalOverride.csproj", "{1EB75E6A-08DE-44BE-8B14-751C226B3F9E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "06_ComboBoxToolTipContainerVsTemplate", "06_ComboBox_ToolTip_ContainerVsTemplate\06_ComboBoxToolTipContainerVsTemplate.csproj", "{C182627A-07AF-49C7-99D1-24825B5C7C18}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{62278ADF-91FB-446A-B54F-D48179A710BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62278ADF-91FB-446A-B54F-D48179A710BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62278ADF-91FB-446A-B54F-D48179A710BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62278ADF-91FB-446A-B54F-D48179A710BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53169EA0-EA51-4235-AF3E-706748B8BB08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53169EA0-EA51-4235-AF3E-706748B8BB08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53169EA0-EA51-4235-AF3E-706748B8BB08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53169EA0-EA51-4235-AF3E-706748B8BB08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B2C70FB-2A4F-4921-A026-7F898DCFA5C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B2C70FB-2A4F-4921-A026-7F898DCFA5C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B2C70FB-2A4F-4921-A026-7F898DCFA5C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B2C70FB-2A4F-4921-A026-7F898DCFA5C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A2B4884D-0999-406D-9004-EE477552DD44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A2B4884D-0999-406D-9004-EE477552DD44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A2B4884D-0999-406D-9004-EE477552DD44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A2B4884D-0999-406D-9004-EE477552DD44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EB75E6A-08DE-44BE-8B14-751C226B3F9E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EB75E6A-08DE-44BE-8B14-751C226B3F9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EB75E6A-08DE-44BE-8B14-751C226B3F9E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EB75E6A-08DE-44BE-8B14-751C226B3F9E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C182627A-07AF-49C7-99D1-24825B5C7C18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C182627A-07AF-49C7-99D1-24825B5C7C18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C182627A-07AF-49C7-99D1-24825B5C7C18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C182627A-07AF-49C7-99D1-24825B5C7C18}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

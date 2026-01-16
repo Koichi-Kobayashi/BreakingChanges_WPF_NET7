@@ -1,0 +1,103 @@
+<Window
+    x:Class="ContextMenuDetachedOwner.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="01 ContextMenu: Detached Owner"
+    Width="900"
+    Height="560">
+    <DockPanel>
+        <StackPanel Margin="10" DockPanel.Dock="Top">
+            <TextBlock FontSize="14" FontWeight="Bold">ContextMenu が “Owner(PlacementTarget) が VisualTree から外れる” と壊れやすいデモ</TextBlock>
+            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                手順:<LineBreak />
+                1) [Open Popup] → Popup 内のボタンを右クリックすると普通にメニューが出る<LineBreak />
+                2) [Close Popup] → Popup を閉じる (Owner がツリー外になる)<LineBreak />
+                3) [Open Detached Menu] → ツリー外 Owner に紐づいた ContextMenu を強制 Open<LineBreak />
+                - BAD: 出ない/位置が変/環境により例外など<LineBreak />
+                - FIX: Owner がツリー外なら “新しい ContextMenu を作って Window を PlacementTarget にして表示”</TextBlock>
+            <WrapPanel Margin="0,8,0,0">
+                <Button
+                    Margin="0,0,8,0"
+                    Padding="10,4"
+                    Click="OpenPopup_Click"
+                    Content="Open Popup" />
+                <Button
+                    Margin="0,0,8,0"
+                    Padding="10,4"
+                    Click="ClosePopup_Click"
+                    Content="Close Popup" />
+                <Button
+                    Margin="0,0,14,0"
+                    Padding="10,4"
+                    Click="OpenDetachedMenu_Click"
+                    Content="Open Detached Menu" />
+                <CheckBox
+                    x:Name="Fix"
+                    VerticalAlignment="Center"
+                    Content="FIX enabled"
+                    IsChecked="True" />
+            </WrapPanel>
+        </StackPanel>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="180" />
+            </Grid.RowDefinitions>
+
+            <Border
+                Grid.Row="0"
+                Padding="10"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="6">
+                <TextBlock TextWrapping="Wrap">
+                    Popup の中に仮想化 ListBox を置き、行ボタンの ContextMenu を “保持して後で無理やり開く” ことで、
+                    Owner が VisualTree から外れた状態を作ります。
+                </TextBlock>
+            </Border>
+
+            <TextBox
+                x:Name="Log"
+                Grid.Row="1"
+                FontFamily="Consolas"
+                FontSize="12"
+                IsReadOnly="True"
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto" />
+
+            <Popup
+                x:Name="P"
+                Placement="Center"
+                StaysOpen="True">
+                <Border
+                    Padding="10"
+                    Background="White"
+                    BorderBrush="Gray"
+                    BorderThickness="1">
+                    <StackPanel Width="720" Height="300">
+                        <TextBlock Margin="0,0,0,8" FontWeight="Bold">Popup content (ListBox virtualization)</TextBlock>
+                        <ListBox
+                            x:Name="List"
+                            ScrollViewer.CanContentScroll="True"
+                            VirtualizingPanel.IsVirtualizing="True"
+                            VirtualizingPanel.VirtualizationMode="Recycling">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button
+                                            Margin="0,0,8,0"
+                                            Content="{Binding}"
+                                            Loaded="RowButton_Loaded"
+                                            PreviewMouseRightButtonUp="RowButton_RightClick" />
+                                        <TextBlock VerticalAlignment="Center" Text="(Right-click button)" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+            </Popup>
+        </Grid>
+    </DockPanel>
+</Window>
